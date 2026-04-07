@@ -15,8 +15,10 @@
   "license": "ISC",
   "dependencies": {
     "@google/genai": "^1.48.0",
+    "@types/mongoose": "^5.11.96",
     "dotenv": "^17.4.1",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "mongoose": "^9.4.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
