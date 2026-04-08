@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo
+    container_name: mongo-local-2
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: 123
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: .
+    container_name: backend-2
+    ports:
+      - "3000:3000"
+    environment:
+      DB_URL: mongodb://admin:123@mongo:27017/?authSource=admin
+    depends_on:
+      - mongo
+volumes:
+  mongo-data:
